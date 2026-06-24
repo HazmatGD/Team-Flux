@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Flux // Elite Rocket League & Creator Collective</title>
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom utility classes & scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #000000;
+    }
+    .custom-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+    .dark-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased overflow-x-hidden selection:bg-black selection:text-white">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-black select-none">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Logo & Name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 bg-black flex items-center justify-center text-white font-mono font-bold text-base tracking-tighter">
+          F
+        </div>
+        <span class="font-sans font-extrabold text-lg tracking-widest uppercase transition-all group-hover:tracking-[0.2em]">
+          TEAM FLUX
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="font-mono text-xs uppercase tracking-widest text-black/60 hover:text-black transition-colors">About Us</a>
+        <a href="#roster" class="font-mono text-xs uppercase tracking-widest text-black/60 hover:text-black transition-colors">Roster</a>
+        <a href="#join" class="font-mono text-xs uppercase tracking-widest text-black/60 hover:text-black transition-colors">Join Us</a>
+        <a href="https://discord.gg/ntwmyPTWCC" target="_blank" class="px-5 py-2.5 bg-black text-white font-mono text-xs uppercase tracking-widest hover:bg-gray-900 transition-colors">
+          DISCORD
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-black focus:outline-none">
+        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-black bg-white px-6 py-8 space-y-6">
+      <a href="#about" onclick="toggleMobileMenu()" class="block font-mono text-sm uppercase tracking-widest text-black">About Us</a>
+      <a href="#roster" onclick="toggleMobileMenu()" class="block font-mono text-sm uppercase tracking-widest text-black">Roster</a>
+      <a href="#join" onclick="toggleMobileMenu()" class="block font-mono text-sm uppercase tracking-widest text-black">Join Us</a>
+      <a href="https://discord.gg/ntwmyPTWCC" target="_blank" class="block w-full text-center py-3 bg-black text-white font-mono text-xs uppercase tracking-widest">
+        DISCORD
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <header class="min-h-screen flex items-center justify-center relative pt-20 custom-grid select-none overflow-hidden border-b border-black">
+    <!-- Overlay Glow -->
+    <div class="absolute inset-0 bg-radial-gradient from-transparent to-white/90 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center z-10 px-6 space-y-8">
+      <!-- Slogan -->
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-black/40 block">
+        // ADAPTIVE FORCE // CHAMPIONSHIP ENERGY
+      </span>
+
+      <!-- Title -->
+      <h1 class="font-sans font-black text-6xl md:text-8xl lg:text-9xl uppercase tracking-tighter leading-none text-black">
+        TEAM FLUX.
+      </h1>
+
+      <p class="font-sans text-base md:text-lg text-black/70 max-w-2xl leading-relaxed">
+        The raw standard in Rocket League competitive play and creative design. We operate as a unified, fluid force built on mechanical mastery, high-speed coordination, and raw talent.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto pt-4">
+        <a href="#roster" class="w-full sm:w-auto px-8 py-4 bg-black border border-black text-white font-mono text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center">
+          MEET THE ROSTER
+        </a>
+        <a href="#join" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-black/20 hover:border-black text-black font-mono text-xs uppercase tracking-widest transition-all text-center flex items-center justify-center gap-2">
+          JOIN DISCORD <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <span class="font-mono text-[9px] uppercase tracking-widest text-black/40">SCROLL DOWN</span>
+      <i data-lucide="arrow-down" class="w-4 h-4 text-black/40 animate-bounce"></i>
+    </div>
+  </header>
+
+  <!-- ==================== ABOUT US SECTION ==================== -->
+  <section id="about" class="py-24 lg:py-32 bg-white border-b border-black select-none">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
+        
+        <!-- Left Title Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-mono text-xs uppercase tracking-[0.3em] text-black/50 block">
+            01 // WHO WE ARE
+          </span>
+          <h2 class="font-sans font-black text-4xl lg:text-5xl uppercase tracking-tight text-black leading-none">
+            UNIFIED COMPETITIVE POWER.
+          </h2>
+          <div class="w-16 h-1 bg-black"></div>
+        </div>
+
+        <!-- Right Content Column -->
+        <div class="lg:col-span-7 space-y-8">
+          <p class="font-sans text-lg text-black font-semibold leading-relaxed">
+            Team Flux is an elite, emerging competitive esports organization and creator collective. We believe that competitive gaming thrives when raw mechanical strength merges with fluid adaptability and honest camaraderie.
+          </p>
+          <p class="font-sans text-base text-black/70 leading-relaxed">
+            Unlike traditional setups that weigh players down under artificial metrics and corporate systems, Team Flux keeps it sleek and straightforward. We are built on high-level strategy, lightning-fast coordination, and a pure passion for physical car football. From our staff coordinating backend operations to our highly ranked players taking the pitch, and our creative design branch defining the aesthetic—we flow together as a singular, adaptive force.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ROSTER SECTION ==================== -->
+  <section id="roster" class="py-24 lg:py-32 bg-gray-50 border-b border-black select-none relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <!-- Section Title -->
+      <div class="mb-16 flex flex-col items-center text-center">
+        <span class="font-mono text-xs uppercase tracking-[0.3em] text-black/50 block mb-3 animate-pulse">
+          02 // THE ROSTER
+        </span>
+        <h2 class="font-sans font-bold text-5xl md:text-6xl lg:text-7xl uppercase tracking-[0.1em] text-black mb-4">
+          ROSTER
+        </h2>
+        <div class="w-16 h-[2px] bg-black"></div>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex justify-center mb-16">
+        <div class="inline-flex border border-black p-1 bg-white shadow-sm">
+          <button onclick="switchTab('staff')" id="tab-staff" class="tab-btn px-6 md:px-10 py-3 uppercase text-xs font-bold tracking-widest transition-colors duration-300 z-10 text-white bg-black">
+            Staff
+          </button>
+          <button onclick="switchTab('players')" id="tab-players" class="tab-btn px-6 md:px-10 py-3 uppercase text-xs font-bold tracking-widest transition-colors duration-300 z-10 text-black hover:bg-gray-100">
+            Players
+          </button>
+          <button onclick="switchTab('creative')" id="tab-creative" class="tab-btn px-6 md:px-10 py-3 uppercase text-xs font-bold tracking-widest transition-colors duration-300 z-10 text-black hover:bg-gray-100">
+            Creative
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split Grid (Grid Left, Details Panel Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Members Grid -->
+        <div id="members-container" class="lg:col-span-7 transition-all duration-500">
+          <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Dynamically Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Details Slide-in Panel (Drawer Card) -->
+        <div id="details-panel" class="hidden lg:col-span-5 bg-white border border-black p-6 md:p-8 relative shadow-lg">
+          <!-- Close Button -->
+          <button onclick="closeDetails()" class="absolute top-4 right-4 p-2 text-black/60 hover:text-black transition-all">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Drawer Profile Header -->
+          <div class="flex items-center gap-6 mb-8 pb-6 border-b border-black/10">
+            <div id="panel-avatar" class="w-16 h-16 border border-black bg-gray-50 flex items-center justify-center font-mono font-bold text-lg"></div>
+            <div>
+              <span id="panel-role" class="font-mono text-xs uppercase tracking-widest text-black/50 block mb-1">Role</span>
+              <h3 id="panel-name" class="font-sans font-bold text-3xl uppercase tracking-wider text-black leading-none">Name</h3>
+              
+              <!-- Social Links -->
+              <div id="panel-socials" class="flex items-center gap-3 mt-4">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Info Area -->
+          <div class="space-y-6">
+            <!-- Playstyle Tag (Only visible for players) -->
+            <div id="playstyle-box" class="p-5 border border-black bg-gray-50 space-y-3">
+              <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-black/40 flex items-center gap-2">
+                <i data-lucide="target" class="w-4 h-4 text-black/60"></i> PLAYSTYLE CLASSIFICATION
+              </h4>
+              <div class="flex items-center justify-between">
+                <span class="text-black font-sans text-sm font-bold uppercase">Rocket League Focus</span>
+                <span id="panel-playstyle" class="px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-widest border bg-black text-white border-black">CCH</span>
+              </div>
+            </div>
+
+            <!-- Biography Area (Always visible, labeled "About Me") -->
+            <div class="space-y-2">
+              <h4 class="font-mono text-[10px] uppercase tracking-[0.2em] text-black/40">ABOUT ME</h4>
+              <p id="panel-bio" class="font-sans text-sm text-black/70 leading-relaxed">Biography text goes here...</p>
+            </div>
+          </div>
+
+          <!-- Talk on Discord button -->
+          <div class="mt-8 pt-6 border-t border-black/10">
+            <a href="https://discord.gg/ntwmyPTWCC" target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 bg-black border border-black text-white font-sans text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-sm">
+              TALK ON DISCORD <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JOIN US / DISCORD ==================== -->
+  <section id="join" class="py-24 lg:py-32 bg-black text-white dark-grid select-none relative overflow-hidden border-b border-black">
+    <div class="max-w-4xl mx-auto text-center px-6 relative z-10 space-y-8">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-white/50 block">
+        03 // THE HUBLINE
+      </span>
+      <h2 class="font-sans font-black text-4xl md:text-6xl uppercase tracking-tighter leading-none">
+        ENTER THE GRID.
+      </h2>
+      <p class="font-sans text-base text-white/70 max-w-xl mx-auto leading-relaxed">
+        Stay fully aligned with our schedule, scrim schedules, social updates, and visual designer workflows. Click below to integrate with our official Discord hub.
+      </p>
+
+      <div class="pt-6">
+        <a href="https://discord.gg/ntwmyPTWCC" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-black font-mono text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-all">
+          JOIN THE DISCORD HUB <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-12 bg-white select-none">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-black/10 pt-12">
+      <div>
+        <span class="font-sans font-extrabold text-sm tracking-wider uppercase block">TEAM FLUX</span>
+        <span class="font-mono text-[9px] text-black/40 uppercase tracking-widest mt-1 block">
+          ESTABLISHED 2026 // ALL RIGHTS RESERVED
+        </span>
+      </div>
+      
+      <div class="flex items-center gap-6">
+        <a href="https://twitter.com/TeamFlux" target="_blank" class="text-black/50 hover:text-black transition-colors">
+          <i data-lucide="twitter" class="w-4 h-4"></i>
+        </a>
+        <a href="https://discord.gg/ntwmyPTWCC" target="_blank" class="text-black/50 hover:text-black transition-colors">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ROSTER JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Roster Data
+    const ROSTER_DATA = [
+      // --- STAFF ---
+      {
+        id: 'ravs',
+        name: 'Ravs',
+        role: 'Owner & Founder',
+        category: 'staff',
+        bio: 'The visionary and driving force behind Team Flux. Ravs founded the organization with a commitment to empowering competitive excellence, fostering raw talent, and building an inclusive, elite community.',
+        avatarChar: 'R',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+      {
+        id: 'toasty-staff',
+        name: 'Toasty',
+        role: 'Web Developer',
+        category: 'staff',
+        bio: 'The web developer behind the code. Toasty architects the digital infrastructure of Team Flux, building sleek interfaces, performance systems, and handling responsive engineering to secure a premium digital presence.',
+        avatarChar: 'T',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+      {
+        id: 'blingblingboy',
+        name: 'bling bling boy',
+        role: 'Lead Moderator',
+        category: 'staff',
+        bio: 'The guardian of the Team Flux hub. bling bling boy manages our active Discord community, oversees event moderation, schedules practice blocks, and ensures a clean, positive environment for our fans and roster.',
+        avatarChar: 'B',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+
+      // --- PLAYERS ---
+      {
+        id: 'mkzi',
+        name: 'Mkzi',
+        role: 'Team Captain',
+        category: 'players',
+        bio: 'An explosive offensive powerhouse. Mkzi leads the tactical frontline for Team Flux, dominating the air with absolute aerial control, flip resets, and pinpoint placement under pressure.',
+        avatarChar: 'M',
+        playstyle: 'cch',
+        socials: { twitter: 'https://twitter.com/TeamFlux', twitch: 'https://twitch.tv/TeamFlux' }
+      },
+      {
+        id: 'vsueh',
+        name: 'vsueh',
+        role: 'Tactical Lead',
+        category: 'players',
+        bio: 'The mastermind behind the rotation. vsueh specializes in high-speed midfield passes, crucial backboard clears, and keeping the team perfectly aligned under intense pressure.',
+        avatarChar: 'V',
+        playstyle: 'cch',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+      {
+        id: 'slyph',
+        name: 'Slyph',
+        role: 'Freestyle Specialist',
+        category: 'players',
+        bio: 'The Swiss army knife of the pitch. Slyph transitions seamlessly between deep defensive shadowing and relentless physical demo pressure depending on the game flow.',
+        avatarChar: 'S',
+        playstyle: 'freestyler',
+        socials: { twitter: 'https://twitter.com/TeamFlux', twitch: 'https://twitch.tv/TeamFlux' }
+      },
+      {
+        id: 'blob',
+        name: 'Blob',
+        role: 'Offensive Disruptor',
+        category: 'players',
+        bio: 'Relentless offensive initiator. Blob uses lightning-fast kickoff configurations and smart physical gameplay to open crucial lanes for the strikers.',
+        avatarChar: 'B',
+        playstyle: 'freestyler',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+      {
+        id: 'rrangoo',
+        name: 'Rrangoo',
+        role: 'Main Goalkeeper',
+        category: 'players',
+        bio: 'The ultimate shield of Team Flux. Rrangoo has unmatched defensive positioning, delivering clinical shadow defense and jaw-dropping goal-line saves with physical presence.',
+        avatarChar: 'R',
+        playstyle: 'cch',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      },
+
+      // --- CREATIVE ---
+      {
+        id: 'toasty',
+        name: 'Toasty',
+        role: 'Lead GFX Designer',
+        category: 'creative',
+        bio: 'The creative mastermind. Toasty designs the iconic visual identity of Team Flux, producing high-impact social media assets, overlays, digital art illustrations, and premium apparel designs.',
+        avatarChar: 'T',
+        socials: { twitter: 'https://twitter.com/TeamFlux' }
+      }
+    ];
+
+    let currentTab = 'staff';
+    let selectedMember = null;
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderRoster();
+    });
+
+    // Mobile Navigation Switch
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Switch Tab View
+    function switchTab(tabId) {
+      currentTab = tabId;
+      
+      // Update Tab Style classes
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-white', 'bg-black');
+        btn.classList.add('text-black', 'hover:bg-gray-100');
+      });
+      
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      activeBtn.classList.remove('text-black', 'hover:bg-gray-100');
+      activeBtn.classList.add('text-white', 'bg-black');
+
+      closeDetails();
+      renderRoster();
+    }
+
+    // Render Members Cards
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      const filtered = ROSTER_DATA.filter(m => m.category === currentTab);
+      grid.innerHTML = '';
+
+      filtered.forEach(m => {
+        const playstyleTag = m.category === 'players' && m.playstyle 
+          ? `<span class="px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider border ${
+              m.playstyle === 'cch' 
+                ? 'border-emerald-500 text-emerald-600 bg-emerald-50' 
+                : 'border-orange-500 text-orange-600 bg-orange-50'
+            }">${m.playstyle}</span>` 
+          : '';
+
+        const isCurrentlySelected = selectedMember?.id === m.id;
+        const borderClass = isCurrentlySelected ? 'ring-2 ring-black bg-gray-50' : 'hover:border-black/50 hover:shadow-md';
+
+        const card = document.createElement('div');
+        card.className = `group border border-black cursor-pointer bg-white transition-all duration-300 ${borderClass}`;
+        card.onclick = () => selectMember(m.id);
+
+        card.innerHTML = `
+          <div class="p-6 border-b border-black flex items-center justify-center bg-gray-50/50 relative overflow-hidden">
+            <div class="w-16 h-16 border border-black bg-black text-white flex items-center justify-center font-mono font-bold text-lg">
+              ${m.avatarChar}
+            </div>
+            <div class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <i data-lucide="eye" class="w-4 h-4 text-black/40"></i>
+            </div>
+          </div>
+          <div class="p-5 flex flex-col justify-between h-32 bg-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[9px] uppercase tracking-wider text-black/50 truncate">
+                  ${m.role}
+                </span>
+                ${playstyleTag}
+              </div>
+              <h3 class="font-sans font-bold text-lg uppercase tracking-wider text-black truncate">
+                ${m.name}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest pt-2 border-t border-black/5">
+              <span class="text-black/60 group-hover:text-black transition-colors">VIEW PROFILE</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-black/40 group-hover:text-black group-hover:translate-x-1 transition-all"></i>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Select Roster Member & Slide Drawer Open
+    function selectMember(id) {
+      const member = ROSTER_DATA.find(m => m.id === id);
+      if (!member) return;
+
+      selectedMember = member;
+
+      // Toggle drawer panel visibility
+      const panel = document.getElementById('details-panel');
+      const container = document.getElementById('members-container');
+
+      container.classList.remove('lg:col-span-12');
+      container.classList.add('lg:col-span-7');
+      panel.classList.remove('hidden');
+
+      // Update Panel Contents
+      document.getElementById('panel-avatar').innerText = member.avatarChar;
+      document.getElementById('panel-name').innerText = member.name;
+      document.getElementById('panel-role').innerText = member.role;
+      document.getElementById('panel-bio').innerText = member.bio;
+
+      // Handle Playstyle panel section for players
+      const playstyleBox = document.getElementById('playstyle-box');
+      if (member.category === 'players') {
+        playstyleBox.classList.remove('hidden');
+        const badge = document.getElementById('panel-playstyle');
+        badge.innerText = member.playstyle;
+        if (member.playstyle === 'cch') {
+          badge.className = "px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-widest border bg-black text-white border-black";
+        } else {
+          badge.className = "px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-widest border bg-white text-black border-black";
+        }
+      } else {
+        playstyleBox.classList.add('hidden');
+      }
+
+      // Populate Socials
+      const socialsBox = document.getElementById('panel-socials');
+      socialsBox.innerHTML = '';
+      if (member.socials.twitter) {
+        socialsBox.innerHTML += `
+          <a href="${member.socials.twitter}" target="_blank" class="p-1.5 border border-black/10 hover:border-black text-black/60 hover:text-black transition-colors">
+            <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+          </a>
+        `;
+      }
+      if (member.socials.twitch) {
+        socialsBox.innerHTML += `
+          <a href="${member.socials.twitch}" target="_blank" class="p-1.5 border border-black/10 hover:border-black text-black/60 hover:text-black transition-colors">
+            <i data-lucide="tv" class="w-3.5 h-3.5"></i>
+          </a>
+        `;
+      }
+
+      // Re-trigger visual cards list selection styling
+      renderRoster();
+    }
+
+    // Close Details Drawer Panel
+    function closeDetails() {
+      selectedMember = null;
+      const panel = document.getElementById('details-panel');
+      const container = document.getElementById('members-container');
+
+      panel.classList.add('hidden');
+      container.classList.remove('lg:col-span-7');
+      container.classList.add('lg:col-span-12');
+
+      renderRoster();
+    }
+  </script>
+</body>
+</html>
